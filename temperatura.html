@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Conversor de Temperatura</title>
+</head>
+<body>
+  <h1>Conversor de Temperaturas</h1>
+  <label for="celsius">Ingresa temperatura en °C:</label>
+  <input type="text" id="celsius" placeholder="Ejemplo: 45">
+  <button onclick="convertir()">Convertir</button>
+
+  <div id="resultado"></div>
+
+  <script>
+    function convertir() {
+      let celsius = document.getElementById("celsius").value;
+
+      // Validación
+      if (isNaN(celsius) || celsius === "") {
+        alert("Por favor ingresa un número válido.");
+        document.getElementById("celsius").value = "";
+        document.getElementById("resultado").innerHTML = "";
+        return;
+      }
+
+      // Conversión
+      celsius = parseFloat(celsius);
+      let kelvin = celsius + 273.15;
+      let fahrenheit = (celsius * 9/5) + 32;
+
+      // Mostrar en consola
+      console.log(`Grados Kelvin: ${kelvin.toFixed(2)}`);
+      console.log(`Grados Fahrenheit: ${fahrenheit.toFixed(2)}`);
+
+      // Mostrar en DOM
+      document.getElementById("resultado").innerHTML = `
+        <p>Grados Kelvin: <strong>${kelvin.toFixed(2)}</strong></p>
+        <p>Grados Fahrenheit: <strong>${fahrenheit.toFixed(2)}</strong></p>
+      `;
+    }
+
+    // Ejecución inicial con prompt
+    window.onload = function() {
+      let entrada = prompt("Ingresa la temperatura en °C:");
+      while (isNaN(entrada) || entrada === "") {
+        entrada = prompt("Valor no válido. Ingresa un número en °C:");
+      }
+      document.getElementById("celsius").value = entrada;
+      convertir();
+    }
+  </script>
+</body>
+</html>
